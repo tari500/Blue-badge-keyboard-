@@ -31,9 +31,11 @@ class BadgeImeService : InputMethodService() {
         }
         val badge = ImageView(this).apply {
             setImageResource(R.drawable.badge)
-            contentDescription = "Blue verification badge"
+            contentDescription = "Custom blue badge character U+E000"
             scaleType = ImageView.ScaleType.FIT_CENTER
-            setOnClickListener { currentInputConnection?.commitText("🔵✓", 2) }
+            // U+E000 is a Private Use Area character. Its appearance depends
+            // on a font installed by the device or receiving app.
+            setOnClickListener { currentInputConnection?.commitText("\uE000", 1) }
             layoutParams = LinearLayout.LayoutParams(58, 58).apply { setMargins(6, 4, 6, 4) }
         }
         row.addView(badge)
@@ -42,7 +44,7 @@ class BadgeImeService : InputMethodService() {
         row.addView(key("↵") { currentInputConnection?.commitText("\n", 1) })
         panel.addView(row)
         panel.addView(TextView(this).apply {
-            text = "Tap to insert a blue circle and check mark"
+            text = "Tap the badge to insert your custom character (U+E000)"
             textSize = 12f
             setTextColor(Color.DKGRAY)
             gravity = Gravity.CENTER
