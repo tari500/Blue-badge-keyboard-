@@ -2,11 +2,10 @@ package com.example.bluebadge
 
 import android.inputmethodservice.InputMethodService
 import android.graphics.Color
-import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 
@@ -30,18 +29,10 @@ class BadgeImeService : InputMethodService() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
         }
-        val badge = TextView(this).apply {
-            text = "✓"
-            textSize = 27f
-            typeface = Typeface.DEFAULT_BOLD
-            setTextColor(Color.WHITE)
-            gravity = Gravity.CENTER
-            background = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(Color.rgb(24, 119, 242))
-                setStroke(2, Color.WHITE)
-            }
+        val badge = ImageView(this).apply {
+            setImageResource(R.drawable.badge)
             contentDescription = "Blue verification badge"
+            scaleType = ImageView.ScaleType.FIT_CENTER
             setOnClickListener { currentInputConnection?.commitText("\uE000", 1) }
             layoutParams = LinearLayout.LayoutParams(58, 58).apply { setMargins(6, 4, 6, 4) }
         }
