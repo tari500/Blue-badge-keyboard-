@@ -16,3 +16,5 @@ Open this repository in Android Studio and build the `:app` module. It uses Andr
 The keyboard currently inserts U+E000, a Private Use Area character. The badge artwork is drawn inside this keyboard, but other apps and devices will not automatically render U+E000 as the badge. They need a matching font or image/sticker implementation. This starter does not install a system-wide font or create a universally portable emoji.
 
 This is an initial compact keyboard with badge, space, backspace and newline keys.
+
+GitHub Actions builds a debug APK on pushes to `main` and stores it as a workflow artifact.
